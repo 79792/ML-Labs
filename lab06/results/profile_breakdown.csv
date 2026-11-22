@@ -1,0 +1,5 @@
+phase,profiler_s,profiler_share_%,timer_s,timer_share_%
+data_loading,37.847,68.8,37.857,68.7
+forward,7.722,14.0,7.745,14.1
+backward,7.831,14.2,7.859,14.3
+optimizer_step,1.606,2.9,1.63,3.0

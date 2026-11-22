@@ -1,0 +1,27 @@
+seed: 42
+data:
+  root: data
+  val_size: 5000
+  batch_size: 64
+  num_workers: 0
+model: cnn
+optim:
+  name: adam
+  lr: 0.001
+  momentum: 0.9
+  weight_decay: 0.0
+sched:
+  name: none
+  step_size: 3
+  gamma: 0.3
+  factor: 0.3
+  patience: 1
+train:
+  epochs: 5
+  accum_steps: 4
+  device: auto
+checkpoint:
+  dir: data/checkpoints
+mlflow:
+  experiment: lab06
+  tracking_dir: mlruns

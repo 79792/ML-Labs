@@ -1,0 +1,5 @@
+run,optimizer,schedule,best_val_acc,final_val_acc,test_acc,final_train_loss
+sgd_step,sgd,step,0.9114,0.9114,0.9106,0.1771
+sgd_cosine,sgd,cosine,0.9134,0.9134,0.9114,0.1629
+sgd_plateau,sgd,plateau,0.9054,0.9054,0.9062,0.1682
+adam_cosine,adam,cosine,0.906,0.906,0.9013,0.2145

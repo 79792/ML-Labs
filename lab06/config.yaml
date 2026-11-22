@@ -1,0 +1,35 @@
+# Lab 6 base config. Every script reads this file; studies only override a few keys.
+seed: 42
+
+data:
+  root: data                # relative to repo root
+  val_size: 5000
+  batch_size: 128
+  num_workers: 0
+
+model: cnn                  # best model from Lab 3
+
+optim:
+  name: adam                # adam | sgd
+  lr: 0.001
+  momentum: 0.9             # sgd only
+  weight_decay: 0.0
+
+sched:
+  name: none                # none | step | cosine | plateau
+  step_size: 3              # step
+  gamma: 0.3                # step
+  factor: 0.3               # plateau
+  patience: 1               # plateau
+
+train:
+  epochs: 5
+  accum_steps: 1            # gradient accumulation
+  device: auto              # auto | cpu | cuda
+
+checkpoint:
+  dir: data/checkpoints     # data/ is git-ignored
+
+mlflow:
+  experiment: lab06
+  tracking_dir: mlruns      # git-ignored

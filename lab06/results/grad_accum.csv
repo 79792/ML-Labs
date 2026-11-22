@@ -1,0 +1,3 @@
+run,final_train_loss,final_val_acc,test_acc,peak_mem_mib
+batch256,0.2927,0.8848,0.8847,466
+batch64_accum4,0.2925,0.8848,0.8838,468
