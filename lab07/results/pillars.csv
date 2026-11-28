@@ -1,0 +1,6 @@
+model,data: training epochs (55k images),data: needs teacher,model: params,model: nonzero params,model: dense size KB,model: gzip size KB,compute: MFLOPs,compute: effective MFLOPs,compute: latency b1 ms,compute: latency b128 ms,energy: J per 1k images (time x 15 W),energy: J per 1k images (CodeCarbon),test_acc
+baseline,5,False,962926,962926,3764.1,3495.4,9.565,9.565,0.3629,19.918,2.508,8.321,0.917
+global_90,8,False,962926,96658,3764.1,646.7,9.565,3.465,0.3779,20.28,2.585,9.051,0.9235
+structured_50,8,False,478510,478510,1871.9,1740.7,2.979,2.979,0.2436,8.91,1.191,9.469,0.92
+student_plain,5,False,99550,99550,391.6,363.0,2.221,2.221,0.2099,8.875,1.131,5.801,0.8945
+student_KD,5,True,99550,99550,391.6,363.0,2.221,2.221,0.2321,8.852,1.133,4.951,0.8955

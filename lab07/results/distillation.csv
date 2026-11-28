@@ -1,0 +1,4 @@
+model,kind,test_acc,params,nonzero_params,sparsity,dense_KB,raw_dense_KB,gzip_KB,sparse_csr_KB,MFLOPs,effective_MFLOPs,lat_b1_ms,lat_b128_ms
+baseline,baseline,0.917,962926,962926,0.0,3764.1,3761.4,3495.4,11284.3,9.565,9.565,0.3629,19.918
+student_plain,student,0.8945,99550,99550,0.0,391.6,388.9,363.0,1166.6,2.221,2.221,0.2099,8.875
+student_KD,student,0.8955,99550,99550,0.0,391.6,388.9,363.0,1166.6,2.221,2.221,0.2321,8.852

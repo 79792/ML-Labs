@@ -1,0 +1,4 @@
+model,kind,test_acc,params,nonzero_params,sparsity,dense_KB,raw_dense_KB,gzip_KB,sparse_csr_KB,MFLOPs,effective_MFLOPs,lat_b1_ms,lat_b128_ms,filter_ratio,acc_before_finetune,params_removed,channels
+structured_10,structured,0.9235,871396,871396,0.0,3406.8,3403.9,3164.2,10211.7,8.055,8.055,0.3445,18.451,0.1,0.9139,0.0951,29/58
+structured_25,structured,0.9241,719566,719566,0.0,2813.6,2810.8,2613.8,8432.4,5.82,5.82,0.3038,15.747,0.25,0.8854,0.2527,24/48
+structured_50,structured,0.92,478510,478510,0.0,1871.9,1869.2,1740.7,5607.6,2.979,2.979,0.2436,8.91,0.5,0.8125,0.5031,16/32
