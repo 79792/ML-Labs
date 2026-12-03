@@ -1,0 +1,109 @@
+{
+  "model": "SmallCNN baseline (float32)",
+  "test_acc": 0.7782,
+  "val_acc": 0.7826,
+  "params": 591274,
+  "size_MB": 2.259,
+  "latency_ms_b1_1thread": 1.388,
+  "targets": {
+    "test_acc": 0.85,
+    "latency_ms_b1_1thread": 50,
+    "size_MB": 5
+  },
+  "meets_targets": {
+    "test_acc": false,
+    "latency": true,
+    "size": true
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.4682,
+      "val_acc": 0.5856,
+      "epoch_s": 47.0
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.0208,
+      "val_acc": 0.6848,
+      "epoch_s": 53.1
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.8398,
+      "val_acc": 0.7122,
+      "epoch_s": 57.4
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.7345,
+      "val_acc": 0.7366,
+      "epoch_s": 49.8
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6435,
+      "val_acc": 0.7606,
+      "epoch_s": 49.9
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5849,
+      "val_acc": 0.7716,
+      "epoch_s": 50.3
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5281,
+      "val_acc": 0.7798,
+      "epoch_s": 50.1
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.4778,
+      "val_acc": 0.7826,
+      "epoch_s": 50.3
+    }
+  ],
+  "data": {
+    "raw_sha256": "6b3883dca6c867f1e58def548c063d1865569b8575fcbce06b3e468a89f9895a",
+    "processed_sha256": "c9f95058d8c92e8cd142ee6229d75ac6655784d57053185f434b0832930aef96",
+    "n_train": 45000,
+    "n_val": 5000,
+    "n_test": 10000,
+    "mean": [
+      0.4911344647407532,
+      0.4821121096611023,
+      0.44644734263420105
+    ],
+    "std": [
+      0.24686937034130096,
+      0.2434305101633072,
+      0.26160362362861633
+    ]
+  },
+  "config": {
+    "seed": 42,
+    "data": {
+      "root": "data",
+      "val_size": 5000,
+      "normalize": "per_channel_mean_std_from_train_only"
+    },
+    "baseline": {
+      "model": "small_cnn",
+      "epochs": 8,
+      "batch_size": 128,
+      "lr": 0.001,
+      "augment": "horizontal_flip"
+    },
+    "targets": {
+      "test_acc": 0.85,
+      "latency_ms_b1_1thread": 50,
+      "size_MB": 5
+    }
+  },
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.3.1+cpu"
+  }
+}

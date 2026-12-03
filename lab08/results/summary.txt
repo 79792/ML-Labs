@@ -1,0 +1,39 @@
+torch 2.3.1+cpu, CPU Intel64 Family 6 Model 141 Stepping 1, GenuineIntel, quantization backend: fbgemm (supported: ['none', 'onednn', 'x86', 'fbgemm'])
+teacher 962926 params, pruned sparsity 0.900, student 99550 params
+=== 1. Manual quantization ===
+Float accuracy: 0.9170
+layer          shape  bits     scaling  levels_used      mse  max_abs_err  rel_err_%  zeroed_%  test_acc
+  fc1    (300, 3136)     8  per-tensor          179 8.81e-07      0.00162       2.91      5.84     0.917
+  fc1    (300, 3136)     8 per-channel          255 1.64e-07      0.00162       1.26      1.64     0.917
+  fc1    (300, 3136)     4  per-tensor           13 0.000232       0.0295       47.2      75.4     0.917
+  fc1    (300, 3136)     4 per-channel           15 5.41e-05       0.0295       22.8      28.2     0.917
+  fc1    (300, 3136)     2  per-tensor            3  0.00103        0.206       99.7       100     0.262
+  fc1    (300, 3136)     2 per-channel            3 0.000888        0.206       92.5      88.4     0.829
+conv2 (64, 32, 3, 3)     8  per-tensor          178 9.59e-07      0.00169       1.45      1.94     0.917
+conv2 (64, 32, 3, 3)     8 per-channel          250 3.08e-07      0.00169      0.821     0.977     0.917
+conv2 (64, 32, 3, 3)     4  per-tensor           14 0.000314       0.0307       26.2      36.6     0.916
+conv2 (64, 32, 3, 3)     4 per-channel           15 0.000102       0.0307         15      20.4     0.915
+conv2 (64, 32, 3, 3)     2  per-tensor            3  0.00435        0.215       97.6      99.4     0.513
+conv2 (64, 32, 3, 3)     2 per-channel            3  0.00325        0.214       84.4      90.8     0.811
+
+=== 2-3. Post-training quantization ===
+Static quantization with different calibration sets:
+                  calibration_set  test_acc
+          random 500 train images    0.9172
+500 images of one class (Trouser)    0.9173
+          500 random-noise images    0.9170
+
+=== 4. ONNX export ===
+    model  max_abs_diff  pass_1e-4  same_prediction_%  onnx_KB  pytorch_b1_ms  ort_b1_ms  pytorch_b128_ms  ort_b128_ms ort_version
+ baseline      0.000010       True              100.0   3762.9         0.3134     0.0925           20.397        6.128      1.18.0
+distilled      0.000006       True              100.0    390.3         0.1896     0.0517            9.271        1.158      1.18.0
+
+=== 5. Variant comparison ===
+          variant  test_acc  size_KB  gzip_KB  lat_b1_ms  lat_b128_ms                  note
+         baseline    0.9170   3764.1   3495.4     0.3769       20.620               float32
+           pruned    0.9235   3764.1    646.7     0.3246       20.746  global 90 %, float32
+        distilled    0.8955    391.6    363.0     0.1905        7.398 99.5k params, float32
+    dynamic quant    0.9166   1000.4    710.4     0.4265       17.425      int8 Linear only
+     static quant    0.9172    955.8    854.2     0.4358        5.009    int8 conv + linear
+   pruned + quant    0.9222    955.8    174.0     0.4194        5.029           static int8
+distilled + quant    0.8934    107.3     93.5     0.3860        3.619           static int8

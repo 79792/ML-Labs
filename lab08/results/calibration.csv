@@ -1,0 +1,4 @@
+calibration_set,test_acc
+random 500 train images,0.9172
+500 images of one class (Trouser),0.9173
+500 random-noise images,0.917

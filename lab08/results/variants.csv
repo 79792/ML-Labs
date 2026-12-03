@@ -1,0 +1,8 @@
+variant,test_acc,size_KB,gzip_KB,lat_b1_ms,lat_b128_ms,note
+baseline,0.917,3764.1,3495.4,0.3769,20.62,float32
+pruned,0.9235,3764.1,646.7,0.3246,20.746,"global 90 %, float32"
+distilled,0.8955,391.6,363.0,0.1905,7.398,"99.5k params, float32"
+dynamic quant,0.9166,1000.4,710.4,0.4265,17.425,int8 Linear only
+static quant,0.9172,955.8,854.2,0.4358,5.009,int8 conv + linear
+pruned + quant,0.9222,955.8,174.0,0.4194,5.029,static int8
+distilled + quant,0.8934,107.3,93.5,0.386,3.619,static int8

@@ -1,0 +1,19 @@
+# Individual project: on-device CIFAR-10 classifier (see lab06/proposal.md)
+seed: 42
+
+data:
+  root: data                  # relative to repo root, git-ignored
+  val_size: 5000              # stratified, taken from the 50k train set
+  normalize: per_channel_mean_std_from_train_only
+
+baseline:
+  model: small_cnn            # conv 32-32-64-64 + fc 128
+  epochs: 8
+  batch_size: 128
+  lr: 0.001
+  augment: horizontal_flip
+
+targets:                      # from the proposal
+  test_acc: 0.85
+  latency_ms_b1_1thread: 50
+  size_MB: 5
