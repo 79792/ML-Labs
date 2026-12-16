@@ -1,0 +1,69 @@
+=== 1. Protocol written to results/protocol.md ===
+{
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "physical_cores": 6,
+  "logical_cpus": 12,
+  "cpu_freq_max_mhz": 2688.0,
+  "ram_gb": 15.7,
+  "os": "Windows-10-10.0.19045-SP0",
+  "python": "3.11.9",
+  "torch": "2.3.1+cpu",
+  "torch_default_threads": 6,
+  "on_ac_power": true,
+  "battery_percent": 31,
+  "cpu_load_before_%": 25.3
+}
+
+=== 2. Single-sample latency (batch 1) ===
+cold start (1st call): 37.661 ms; warm-up calls 2-10 median 0.557 ms
+timed: p50 0.503 ms, p95 0.646 ms, p99 0.802 ms, mean 0.527 ± 0.104 ms, max 1.342 ms
+Model test accuracy: 0.9170
+
+=== 3. Throughput vs batch size ===
+ batch  p50_ms  p95_ms  throughput  gain_vs_prev_%
+     1   0.541   0.692    1849.796             NaN
+     2   1.033   1.290    1936.765             4.7
+     4   1.554   2.536    2574.417            32.9
+     8   1.921   2.745    4165.474            61.8
+    16   3.337   5.923    4794.439            15.1
+    32   6.039   7.403    5298.496            10.5
+    64  11.033  13.176    5800.780             9.5
+   128  22.741  26.601    5628.637            -3.0
+Throughput stops improving (<10 % gain over previous batch) at batch: 2
+
+=== 4. Thread scaling (batch 128) ===
+ threads  p50_ms  speedup  ideal  efficiency_%
+       1  70.041    1.000    1.0         100.0
+       2  37.296    1.878    2.0          93.9
+       4  28.296    2.475    4.0          61.9
+       8  19.177    3.652    8.0          45.7
+      12  19.502    3.591   12.0          29.9
+physical cores: 6, logical: 12
+
+=== 5. Roofline ===
+Peak compute 516 GFLOP/s (estimated: cores x max GHz x 32), peak bandwidth 51.2 GB/s (assumed DDR4-3200 dual channel), ridge point 10.1 FLOP/byte
+           op     size     ms  GFLOP/s   GB/s  FLOP/byte  %_of_peak_compute  %_of_peak_bw         bound
+ matmul n=128      128  0.025  167.769  7.864     21.333             32.507        15.360 compute-bound
+ matmul n=256      256  0.155  216.620  5.077     42.667             41.973         9.916 compute-bound
+ matmul n=512      512  1.123  239.056  2.801     85.333             46.320         5.472 compute-bound
+matmul n=1024     1024  9.364  229.327  1.344    170.667             44.435         2.624 compute-bound
+matmul n=2048     2048 68.600  250.437  0.734    341.333             48.525         1.433 compute-bound
+   add N=2^16    65536  0.017    3.756 45.067      0.083              0.728        88.022  memory-bound
+   add N=2^20  1048576  0.156    6.717 80.608      0.083              1.302       157.438  memory-bound
+   add N=2^24 16777216 12.257    1.369 16.425      0.083              0.265        32.080  memory-bound
+   add N=2^26 67108864 47.249    1.420 17.044      0.083              0.275        33.289  memory-bound
+
+=== 6. Energy and carbon (CodeCarbon, estimates) ===
+                                  run  seconds  items  energy_kWh  cpu_kWh  ram_kWh   CO2e_g  cpu_power_W  grid_gCO2_per_kWh  J_per_item
+        training: 1 epoch, 55k images    24.52  55000    0.000250 0.000153 0.000040 0.158091         22.5            633.228    0.016341
+inference: 10k test images, batch 128     1.78  10000    0.000018 0.000011 0.000003 0.011594         22.5            633.228    0.006592
+One training epoch uses as much energy as ~136,353 single inferences
+
+=== 7. PyTorch vs ONNX Runtime, batch 1 ===
+max |output diff| = 4.29e-06
+               mean     std     min     max
+runtime                                    
+onnxruntime  0.1145  0.0118  0.1017  0.1322
+pytorch      0.5238  0.0513  0.4577  0.5878
+Difference of mean p50: 0.4093 ms (78.1 % of PyTorch); run-to-run std: PyTorch 0.0513, ORT 0.0118 ms; p50 ranges overlap: False; Mann-Whitney p = 5.842642865439362e-165
+Difference exceeds run-to-run variation: True

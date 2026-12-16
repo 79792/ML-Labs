@@ -1,0 +1,41 @@
+{
+  "env": {
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "physical_cores": 6,
+    "logical_cpus": 12,
+    "cpu_freq_max_mhz": 2688.0,
+    "ram_gb": 15.7,
+    "os": "Windows-10-10.0.19045-SP0",
+    "python": "3.11.9",
+    "torch": "2.3.1+cpu",
+    "torch_default_threads": 6,
+    "on_ac_power": true,
+    "battery_percent": 31,
+    "cpu_load_before_%": 25.3
+  },
+  "latency": {
+    "cold_start_ms": 37.661099806427956,
+    "warmup_median_ms": 0.5565006285905838,
+    "p50": 0.5028499290347099,
+    "p95": 0.6457852199673652,
+    "p99": 0.8018520101904897,
+    "mean": 0.5267990007996559,
+    "std": 0.10352099834858494,
+    "min": 0.42510032653808594,
+    "max": 1.3415999710559845
+  },
+  "batch_knee": 2,
+  "roofline": {
+    "peak_gflops": 516.096,
+    "peak_bw_gbs": 51.2,
+    "ridge": 10.08
+  },
+  "ort": {
+    "diff": 4.291534423828125e-06,
+    "delta_ms": 0.40928000000000003,
+    "noise_ms": 0.051251409736708706,
+    "overlap": false,
+    "p": 5.842642865439362e-165,
+    "exceeds_variation": true
+  }
+}
