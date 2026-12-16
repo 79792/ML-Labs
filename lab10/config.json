@@ -1,0 +1,14 @@
+{
+  "name": "fashion-mnist-cnn",
+  "model_path": "lab10/artifacts/model.onnx",
+  "input_shape": [1, 28, 28],
+  "mean": [0.2860],
+  "std": [0.3530],
+  "labels": ["T-shirt/top", "Trouser", "Pullover", "Dress", "Coat", "Sandal", "Shirt", "Sneaker", "Bag", "Ankle boot"],
+  "lab8_accuracy": 0.9170,
+  "regression_threshold": 0.897,
+  "test_set_path": "lab10/artifacts/test_1000.npz",
+  "reference_path": "lab10/artifacts/reference.npz",
+  "log_dir": "lab10/logs",
+  "drift": {"window": 200, "ks_p_threshold": 0.01, "psi_threshold": 0.2, "bins": 10}
+}

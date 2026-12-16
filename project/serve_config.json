@@ -1,0 +1,42 @@
+{
+  "name": "cifar10-smallcnn-baseline",
+  "model_path": "project/results/model.onnx",
+  "input_shape": [
+    3,
+    32,
+    32
+  ],
+  "mean": [
+    0.4911344647407532,
+    0.4821121096611023,
+    0.44644734263420105
+  ],
+  "std": [
+    0.24686937034130096,
+    0.2434305101633072,
+    0.26160362362861633
+  ],
+  "labels": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "lab8_accuracy": 0.7782,
+  "regression_threshold": 0.7582,
+  "test_set_path": null,
+  "reference_path": null,
+  "log_dir": "project/logs",
+  "drift": {
+    "window": 200,
+    "ks_p_threshold": 0.01,
+    "psi_threshold": 0.2,
+    "bins": 10
+  }
+}

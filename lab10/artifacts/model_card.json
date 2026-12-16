@@ -1,0 +1,8 @@
+{
+  "model": "Lab 7/8 baseline CNN (962 926 params), ONNX opset 17",
+  "test_accuracy_10k": 0.917,
+  "test_accuracy_first_1000": 0.911,
+  "max_abs_diff_onnx_vs_torch": 9.5367431640625e-06,
+  "reference_images": 55000,
+  "seed": 42
+}

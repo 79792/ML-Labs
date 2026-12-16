@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "phase": "normal traffic (real test images)",
+      "time": "2026-12-16T22:46:05.725023+00:00",
+      "n_current": 200,
+      "ks_stat": 0.0765,
+      "ks_p": 0.1847286555171379,
+      "psi": 0.093,
+      "current_mean": 0.0224,
+      "reference_mean": -0.0003,
+      "alert": false
+    },
+    {
+      "phase": "shifted traffic (x*0.7 + 0.3, brighter)",
+      "time": "2026-12-16T22:46:06.526805+00:00",
+      "n_current": 200,
+      "ks_stat": 0.6815,
+      "ks_p": 3.016136688513249e-92,
+      "psi": 8.0077,
+      "current_mean": 0.6056,
+      "reference_mean": -0.0003,
+      "alert": true
+    }
+  ],
+  "policy_example": {
+    "daily_alerts": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "retrain": true,
+    "reason": "drift alert on 3 consecutive days"
+  }
+}

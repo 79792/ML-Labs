@@ -1,0 +1,1 @@
+{"type": "DRIFT_ALERT", "time": "2026-12-16T22:46:06.526805+00:00", "n_current": 200, "ks_stat": 0.6815, "ks_p": 3.016136688513249e-92, "psi": 8.0077, "current_mean": 0.6056, "reference_mean": -0.0003, "alert": true}
